@@ -1,3 +1,4 @@
+import teas from "./data/trueTea";
 import { useState } from "react";
 
 const worlds = [
@@ -24,27 +25,6 @@ const worlds = [
     label: "Cultural Tea",
     subtitle: "Traditions, rituals & stories",
     background: "cultural-tea",
-  },
-];
-
-const teas = [
-  {
-    name: "Longjing",
-    origin: "China · Zhejiang",
-    description:
-      "A famous green tea with a delicate, fresh character and a gently roasted aroma.",
-  },
-  {
-    name: "Matcha",
-    origin: "Japan",
-    description:
-      "Finely ground green tea celebrated for its vivid colour, rich umami and traditional preparation.",
-  },
-  {
-    name: "Darjeeling",
-    origin: "India · West Bengal",
-    description:
-      "Light, floral and slightly fruity, often called the champagne of teas.",
   },
 ];
 
@@ -87,7 +67,7 @@ function App() {
 
         {activeWorld === "true-tea" && (
           <div className="tea-markers">
-            {teas.map((tea, index) => (
+            {teas.slice(0, 3).map((tea, index) => (
               <button
                 className={`tea-marker marker-${index + 1}`}
                 key={tea.name}
