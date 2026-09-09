@@ -2,7 +2,7 @@ import trueTea from "./data/trueTea";
 import floralHerbal from "./data/floralHerbal";
 import modernTea from "./data/modernTea";
 import culturalTea from "./data/culturalTea";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TeaMarker from "./components/tea/TeaMarker";
 import { generateMarkerPositions } from "./utils/markerPositions";
 
@@ -45,7 +45,19 @@ const teaByWorld = {
 function App() {
   const [activeWorld, setActiveWorld] = useState("true-tea");
   const [selectedTea, setSelectedTea] = useState(null);
-  const [discoveredTeas, setDiscoveredTeas] = useState(new Set());
+  const [discoveredTeas, setDiscoveredTeas] = useState(() => {
+  const saved = localStorage.getItem("tea-explorer-discovered");
+  return saved
+    ? new Set(JSON.parse(saved))
+    : new Set();
+});
+  useEffect(() => {
+  localStorage.setItem(
+    "tea-explorer-discovered",
+    JSON.stringify([...discoveredTeas])
+  );
+}, [discoveredTeas]);
+
   const currentWorld = worlds.find((world) => world.id === activeWorld);
   const currentTeas = teaByWorld[activeWorld];
   const markerPositions = generateMarkerPositions(
@@ -115,6 +127,7 @@ const handleTeaClick = (tea) => {
             tea={tea.name}
             x={markerPositions[index].x}
             y={markerPositions[index].y}
+            discovered={discoveredTeas.has(tea.name)}
             onClick={() => handleTeaClick(tea)}
           />
         ))}          

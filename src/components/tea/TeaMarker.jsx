@@ -1,12 +1,12 @@
 import { useState } from "react";
 import "./TeaMarker.css";
 
-export default function TeaMarker({ tea, x, y, onClick }) {
+export default function TeaMarker({ tea, x, y,discovered, onClick }) {
   const [hovered, setHovered] = useState(false);
 
   return (
     <button
-      className="tea-marker"
+      className={`tea-marker ${discovered ? "tea-marker--discovered" : ""}`}
       style={{
         left: `${x}%`,
         top: `${y}%`,
