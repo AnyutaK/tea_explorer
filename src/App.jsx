@@ -45,12 +45,23 @@ const teaByWorld = {
 function App() {
   const [activeWorld, setActiveWorld] = useState("true-tea");
   const [selectedTea, setSelectedTea] = useState(null);
+  const [discoveredTeas, setDiscoveredTeas] = useState(new Set());
   const currentWorld = worlds.find((world) => world.id === activeWorld);
   const currentTeas = teaByWorld[activeWorld];
   const markerPositions = generateMarkerPositions(
   currentTeas,
   activeWorld
 );
+const handleTeaClick = (tea) => {
+          setSelectedTea(tea);
+
+          setDiscoveredTeas((previous) => {
+            const updated = new Set(previous);
+            updated.add(tea.name);
+            return updated;
+          });
+        };
+
   return (
     <main className={`app world-${currentWorld.background}`}>
       <header className="header">
@@ -92,7 +103,11 @@ function App() {
           {currentTeas.length} {currentTeas.length === 1 ? "tea" : "teas"} to explore
         </span>
       </div>
-
+        <span className="world-discovery-count">
+        {currentTeas.filter((tea) => discoveredTeas.has(tea.name)).length}
+        {" / "}
+        {currentTeas.length} explored
+      </span>
         <div className="tea-markers">
         {currentTeas.map((tea, index) => (
           <TeaMarker
@@ -100,11 +115,10 @@ function App() {
             tea={tea.name}
             x={markerPositions[index].x}
             y={markerPositions[index].y}
-            onClick={() => setSelectedTea(tea)}
+            onClick={() => handleTeaClick(tea)}
           />
         ))}          
         </div>
-
         {selectedTea && (
           <div
             className="tea-popup-overlay"
