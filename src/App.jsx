@@ -120,6 +120,21 @@ const handleTeaClick = (tea) => {
         {" / "}
         {currentTeas.length} explored
       </span>
+      {discoveredTeas.size > 0 && (
+  <button
+    type="button"
+    className="reset-discovery"
+    onClick={() => {
+      setDiscoveredTeas(new Set());
+      localStorage.setItem(
+        "tea-explorer-discovered",
+        JSON.stringify([])
+      );
+    }}
+  >
+    Reset exploration
+  </button>
+)}
         <div className="tea-markers">
         {currentTeas.map((tea, index) => (
           <TeaMarker
