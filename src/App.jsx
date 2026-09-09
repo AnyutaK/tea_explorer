@@ -1,5 +1,10 @@
-import teas from "./data/trueTea";
+import trueTea from "./data/trueTea";
+import floralHerbal from "./data/floralHerbal";
+import modernTea from "./data/modernTea";
+import culturalTea from "./data/culturalTea";
 import { useState } from "react";
+import TeaMarker from "./components/tea/TeaMarker";
+import { generateMarkerPositions } from "./utils/markerPositions";
 
 const worlds = [
   {
@@ -7,32 +12,45 @@ const worlds = [
     label: "True Tea",
     subtitle: "The world of Camellia sinensis",
     background: "true-tea",
+    teas: trueTea,
   },
   {
     id: "floral-herbal",
     label: "Floral & Herbal",
     subtitle: "Gardens, flowers & infusions",
     background: "floral-herbal",
+    teas: floralHerbal,
   },
   {
     id: "modern-tea",
     label: "Modern Tea",
     subtitle: "Tea in the modern world",
     background: "modern-tea",
+    teas: modernTea,
   },
   {
     id: "cultural-tea",
     label: "Cultural Tea",
     subtitle: "Traditions, rituals & stories",
     background: "cultural-tea",
+    teas: culturalTea,
   },
 ];
-
+const teaByWorld = {
+  "true-tea": trueTea,
+  "floral-herbal": floralHerbal,
+  "modern-tea": modernTea,
+  "cultural-tea": culturalTea,
+};
 function App() {
   const [activeWorld, setActiveWorld] = useState("true-tea");
   const [selectedTea, setSelectedTea] = useState(null);
   const currentWorld = worlds.find((world) => world.id === activeWorld);
-
+  const currentTeas = teaByWorld[activeWorld];
+  const markerPositions = generateMarkerPositions(
+  currentTeas,
+  activeWorld
+);
   return (
     <main className={`app world-${currentWorld.background}`}>
       <header className="header">
@@ -52,7 +70,10 @@ function App() {
             className={`world-button ${
               activeWorld === world.id ? "active" : ""
             }`}
-            onClick={() => setActiveWorld(world.id)}
+            onClick={() => {
+              setActiveWorld(world.id);
+              setSelectedTea(null);
+            }}
           >
             {world.label}
           </button>
@@ -65,20 +86,17 @@ function App() {
           <h2>{currentWorld.label}</h2>
         </div>
 
-        {activeWorld === "true-tea" && (
-          <div className="tea-markers">
-            {teas.slice(0, 3).map((tea, index) => (
-              <button
-                className={`tea-marker marker-${index + 1}`}
-                key={tea.name}
-                onClick={() => setSelectedTea(tea)}
-              >
-                <span className="marker-dot"></span>
-                <span className="marker-label">{tea.name}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="tea-markers">
+        {currentTeas.map((tea, index) => (
+          <TeaMarker
+            key={tea.name}
+            tea={tea.name}
+            x={markerPositions[index].x}
+            y={markerPositions[index].y}
+            onClick={() => setSelectedTea(tea)}
+          />
+        ))}          
+        </div>
 
         {selectedTea && (
           <div
@@ -96,7 +114,9 @@ function App() {
                 ×
               </button>
 
-              <p className="popup-category">TRUE TEA</p>
+              <p className="popup-category">
+                {currentWorld.label.toUpperCase()}
+              </p>
 
               <h3>{selectedTea.name}</h3>
 
