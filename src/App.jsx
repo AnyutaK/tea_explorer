@@ -80,11 +80,18 @@ function App() {
         ))}
       </nav>
 
-      <section className="world">
+     <section
+  key={activeWorld}
+  className={`world world--${activeWorld}`}
+>
         <div className="world-intro">
-          <p>{currentWorld.subtitle}</p>
-          <h2>{currentWorld.label}</h2>
-        </div>
+        <p>{currentWorld.subtitle}</p>
+        <h2>{currentWorld.label}</h2>
+
+        <span className="world-tea-count">
+          {currentTeas.length} {currentTeas.length === 1 ? "tea" : "teas"} to explore
+        </span>
+      </div>
 
         <div className="tea-markers">
         {currentTeas.map((tea, index) => (

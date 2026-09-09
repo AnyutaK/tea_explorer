@@ -263,3 +263,60 @@ button {
 
   font-size: 12px;
 }
+.world--true-tea {
+  background:
+    linear-gradient(rgba(238, 228, 196, 0.15), rgba(238, 228, 196, 0.15)),
+    #a8ad8c;
+}
+
+.world--floral-herbal {
+  background:
+    linear-gradient(rgba(255, 235, 225, 0.12), rgba(255, 235, 225, 0.12)),
+    #9eaa8c;
+}
+
+.world--modern-tea {
+  background:
+    linear-gradient(rgba(30, 25, 22, 0.08), rgba(30, 25, 22, 0.08)),
+    #a28e7d;
+}
+
+.world--cultural-tea {
+  background:
+    linear-gradient(rgba(105, 54, 38, 0.08), rgba(105, 54, 38, 0.08)),
+    #a47862;
+}
+.world {
+  position: relative;
+  min-height: 70vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+
+  animation: worldEnter 0.45s ease-out;
+}
+
+@keyframes worldEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.world-tea-count {
+  display: inline-block;
+  margin-top: 6px;
+
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  opacity: 0.65;
+}
