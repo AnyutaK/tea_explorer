@@ -219,3 +219,47 @@ button {
   letter-spacing: 0.08em;
   opacity: 0.4;
 }
+.popup-details {
+  display: flex;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.popup-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popup-detail-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.popup-detail > span:last-child {
+  font-size: 14px;
+}
+
+.popup-notes {
+  margin-top: 18px;
+}
+
+.popup-note-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.popup-note {
+  display: inline-block;
+  padding: 5px 9px;
+
+  border: 1px solid rgba(111, 78, 55, 0.35);
+  border-radius: 999px;
+
+  font-size: 12px;
+}

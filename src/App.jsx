@@ -128,6 +128,29 @@ function App() {
                 {selectedTea.description}
               </p>
 
+              <div className="popup-details">
+                <div className="popup-detail">
+                  <span className="popup-detail-label">Type</span>
+                  <span>{selectedTea.category}</span>
+                </div>
+
+                <div className="popup-detail">
+                  <span className="popup-detail-label">Caffeine</span>
+                  <span>{selectedTea.caffeine}</span>
+                </div>
+              </div>
+
+              <div className="popup-notes">
+                <span className="popup-detail-label">Tasting Notes</span>
+
+                <div className="popup-note-list">
+                  {selectedTea.notes?.map((note) => (
+                    <span className="popup-note" key={note}>
+                      {note}
+                    </span>
+                  ))}
+                </div>
+              </div>
               <p className="popup-hint">
                 Click outside to return to the world
               </p>
