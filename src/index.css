@@ -46,30 +46,89 @@ button {
   line-height: 1.7;
   opacity: 0.65;
 }
+/* CHAPTER NAVIGATION */
+
 .world-navigation {
   display: flex;
-  gap: 10px;
-  margin-top: 55px;
-  padding: 7px;
-  border: 1px solid rgba(48, 55, 45, 0.15);
-  border-radius: 50px;
+  justify-content: center;
+  gap: 28px;
+  max-width: 100%;
+  margin-top: 45px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(97, 72, 47, 0.22);
+  counter-reset: chapter;
 }
+
 .world-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px 16px 18px;
   border: none;
   background: transparent;
-  color: #30372d;
-  padding: 12px 22px;
-  border-radius: 40px;
-  font-size: 0.9rem;
+
+  color: #766b58;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  counter-increment: chapter;
+  transition: color 0.2s ease;
 }
+
+/* Chapter number */
+
+.world-button::before {
+  content: "Chapter " counter(chapter, upper-roman);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8d7a5d;
+}
+
+/* Ink underline */
+
+.world-button::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: #61482f;
+
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
 .world-button:hover {
-  background: rgba(48, 55, 45, 0.08);
+  color: #493924;
 }
+
+.world-button:hover::after {
+  transform: scaleX(0.45);
+}
+
 .world-button.active {
-  background: #30372d;
-  color: #eee8da;
+  color: #493924;
+}
+
+.world-button.active::after {
+  transform: scaleX(1);
+}
+
+.world-button.active::before {
+  color: #61482f;
+}
+
+.world-button:focus-visible {
+  outline: 2px solid #80623c;
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 .world {
   position: relative;
@@ -142,13 +201,13 @@ button {
 
   overflow: hidden;
 
-  animation: worldEnter 0.45s ease-out;
+  animation: worldEnter 0.55s ease-out;
 }
 
 @keyframes worldEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
 
   to {
@@ -166,29 +225,88 @@ button {
 
   opacity: 0.65;
 }
-.reset-discovery {
-  position: relative;
+/* EXPLORATION FIELD JOURNAL */
+
+.exploration-journal {
+  position: absolute;
+  top: 18px;
+  left: 20px;
   z-index: 20;
 
+  width: 170px;
+  padding: 14px 16px;
+  text-align: left;
+
+  color: #55402a;
+  background: #f4e8d1;
+  border: 1px solid #b5a080;
+  box-shadow: 2px 3px 8px rgba(60, 40, 20, 0.12);
+}
+
+.exploration-journal-heading {
+  margin-bottom: 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.world-discovery-count {
   display: block;
-  margin-top: 8px;
-  padding: 0;
+  font-size: 0.8rem;
+}
+
+.exploration-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 10px;
+
+  appearance: none;
+  border: none;
+  background: #ded0b6;
+  color: #80623c;
+}
+
+.exploration-progress::-webkit-progress-bar {
+  background: #ded0b6;
+}
+
+.exploration-progress::-webkit-progress-value {
+  background: #80623c;
+}
+
+.exploration-progress::-moz-progress-bar {
+  background: #80623c;
+}
+
+.exploration-complete {
+  margin-top: 9px;
+  font-size: 0.7rem;
+  font-style: italic;
+}
+
+.reset-discovery {
+  display: block;
+  margin-top: 10px;
+  padding: 4px 0;
 
   border: none;
-  background: none;
-
-  font: inherit;
-  font-size: 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.7rem;
   text-decoration: underline;
-  opacity: 0.55;
-
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .reset-discovery:hover {
-  opacity: 1;
+  color: #302619;
 }
 
+.reset-discovery:focus-visible {
+  outline: 2px solid #80623c;
+  outline-offset: 3px;
+}
 /* RESPONSIVE WORLD VIEWPORT */
 
 .world-viewport {
@@ -214,10 +332,11 @@ button {
     flex-wrap: wrap;
     justify-content: center;
     border-radius: 20px;
+    gap: 12px;
   }
 
   .world-button {
-    padding: 10px 15px;
+    padding: 12px 12px 16px;
   }
 }
 
@@ -241,14 +360,18 @@ button {
   }
 
   .world-navigation {
-    margin: 30px 15px 0;
-    padding: 5px;
-    gap: 4px;
-  }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(100% - 40px);
+  margin: 30px 20px 0;
+  padding: 0;
+  gap: 8px 12px;
+}
 
   .world-button {
-    font-size: 0.8rem;
-    padding: 9px 12px;
+    min-width: 0;
+    padding: 12px 6px 14px;
+    font-size: 0.85rem;
   }
 
   .world-viewport {
@@ -291,6 +414,97 @@ button {
 @media (min-width: 601px) {
   .world-viewport {
     width: 100vw;
-    margin-left: calc(50% - 50vw);
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    animation: none;
+  }
+
+  .world-button,
+  .world-button::after {
+    transition: none;
+  }
+}
+/* Journal outside the scrolling landscape */
+
+.world-exploration {
+  position: relative;
+  width: 100vw;
+  margin-top: 45px;
+}
+
+.world-exploration .world-viewport {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .world-exploration {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .exploration-journal {
+    position: static;
+    width: calc(100% - 40px);
+    margin: 0 20px 16px;
+  }
+}
+/* A LITTLE SERENDIPITY */
+
+.discovery-shortcut {
+  margin-top: 24px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.discover-tea-button {
+  min-height: 44px;
+  padding: 10px 20px;
+
+  border: 1px solid #a58a61;
+  border-radius: 3px;
+  background: #f4ecdc;
+  color: #61482f;
+
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.discover-tea-button:hover:not(:disabled) {
+  background: #e7dbc4;
+  border-color: #80623c;
+}
+
+.discover-tea-button:focus-visible {
+  outline: 2px solid #80623c;
+  outline-offset: 4px;
+}
+
+.discover-tea-button:disabled {
+  color: #766b58;
+  border-color: #c4b89f;
+  cursor: default;
+}
+
+.discovery-shortcut-note {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: #796b56;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discover-tea-button {
+    transition: none;
   }
 }

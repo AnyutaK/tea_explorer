@@ -1,22 +1,71 @@
-
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import "./TeaPopup.css";
 
 export default function TeaPopup({ tea, onClose }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(onClose);
+
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!tea) return;
 
-    const handleEscape = (event) => {
-      if (event.key === "Escape") onClose();
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector(".popup-close")?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeRef.current();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const elements = dialogRef.current?.querySelectorAll(
+        'button, a[href], input, select, textarea, [tabindex="0"]'
+      );
+
+      if (!elements?.length) return;
+
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      const focusOutside = !dialogRef.current.contains(
+        document.activeElement
+      );
+
+      if (event.shiftKey) {
+        if (document.activeElement === first || focusOutside) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || focusOutside) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [tea, onClose]);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
+  }, [tea]);
 
   if (!tea) return null;
 
-  return (
+  return createPortal(
     <div
       className="tea-popup-overlay"
       onMouseDown={(event) => {
@@ -24,12 +73,14 @@ export default function TeaPopup({ tea, onClose }) {
       }}
     >
       <article
+        ref={dialogRef}
         className="tea-popup"
         role="dialog"
         aria-modal="true"
         aria-labelledby="tea-popup-title"
       >
         <button
+          type="button"
           className="popup-close"
           onClick={onClose}
           aria-label="Close tea information"
@@ -37,45 +88,69 @@ export default function TeaPopup({ tea, onClose }) {
           ×
         </button>
 
-        <p className="popup-category">{tea.category}</p>
-        <h2 id="tea-popup-title">{tea.name}</h2>
-        <p className="popup-origin">{tea.origin}</p>
+        <div className="popup-content" tabIndex={0}>
+          <header className="popup-heading">
+            <p className="popup-category">
+              {tea.category || "Tea field notes"}
+            </p>
 
-        <div className="popup-divider" />
+            <h2 id="tea-popup-title">{tea.name}</h2>
 
-        <p className="popup-description">{tea.description}</p>
+            {tea.origin && (
+              <p className="popup-origin">{tea.origin}</p>
+            )}
+          </header>
 
-        <section className="popup-section">
-          <h3>Tasting Notes</h3>
-          <p>{tea.notes?.join(" · ") || "Not available"}</p>
-        </section>
+          <div className="popup-divider" aria-hidden="true" />
 
-        <section className="popup-section">
-          <h3>Caffeine</h3>
-          <p>{tea.caffeine || "Varies"}</p>
-        </section>
+          <p className="popup-description">{tea.description}</p>
 
-        {tea.brewing && (
           <section className="popup-section">
-            <h3>Brewing & Preparation</h3>
-
-            <div className="brewing-details">
-              <p><strong>Temperature:</strong> {tea.brewing.temperature}</p>
-              <p><strong>Time:</strong> {tea.brewing.steepTime}</p>
-              <p><strong>Quantity:</strong> {tea.brewing.quantity}</p>
-            </div>
-
-            <p>{tea.brewing.instructions}</p>
+            <h3>Tasting Notes</h3>
+            <p>{tea.notes?.join(" · ") || "Not available"}</p>
           </section>
-        )}
 
-        {tea.culturalNote && (
-          <section className="popup-section cultural-note">
-            <h3>History & Heritage</h3>
-            <p>{tea.culturalNote}</p>
+          <section className="popup-section">
+            <h3>Caffeine</h3>
+            <p>{tea.caffeine || "Varies"}</p>
           </section>
-        )}
+
+          {tea.brewing && (
+            <section className="popup-section">
+              <h3>Brewing & Preparation</h3>
+
+              <dl className="brewing-details">
+                <div>
+                  <dt>Temperature</dt>
+                  <dd>{tea.brewing.temperature || "Varies"}</dd>
+                </div>
+
+                <div>
+                  <dt>Time</dt>
+                  <dd>{tea.brewing.steepTime || "Varies"}</dd>
+                </div>
+
+                <div>
+                  <dt>Quantity</dt>
+                  <dd>{tea.brewing.quantity || "To taste"}</dd>
+                </div>
+              </dl>
+
+              {tea.brewing.instructions && (
+                <p>{tea.brewing.instructions}</p>
+              )}
+            </section>
+          )}
+
+          {tea.culturalNote && (
+            <section className="popup-section cultural-note">
+              <h3>History & Heritage</h3>
+              <p>{tea.culturalNote}</p>
+            </section>
+          )}
+        </div>
       </article>
-    </div>
+    </div>,
+    document.body
   );
 }

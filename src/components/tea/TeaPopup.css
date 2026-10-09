@@ -1,71 +1,128 @@
+/* TEA FIELD NOTES */
 
 .tea-popup-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
+
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  background: rgba(25, 30, 24, 0.55);
-  backdrop-filter: blur(5px);
+
+  background: rgba(34, 30, 23, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .tea-popup {
   position: relative;
-  width: min(520px, 100%);
-  max-height: min(85vh, 800px);
-  overflow-y: auto;
-  padding: 42px;
-  background: #f3eee3;
-  color: #30372d;
-  border: 1px solid #b8a88e;
-  border-radius: 5px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+
+  width: min(580px, 100%);
+  max-height: 88vh;
+  max-height: 88dvh;
+
+  background: #f4ecdc;
+  color: #493f31;
+  border: 1px solid #b9a584;
+  border-radius: 4px;
+
+  box-shadow:
+    inset 0 0 0 5px #e9dfcd,
+    0 24px 70px rgba(25, 20, 14, 0.35);
+
+  font-family: Georgia, "Times New Roman", serif;
   text-align: left;
+  animation: popupEnter 0.22s ease-out;
 }
+
+/* The close button stays above the scrolling content */
 
 .popup-close {
   position: absolute;
-  top: 12px;
-  right: 18px;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-size: 30px;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 1px solid #c4b393;
+  border-radius: 50%;
+  background: #f4ecdc;
+  color: #695238;
+
+  font-size: 28px;
+  line-height: 1;
   cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.popup-close:hover {
+  background: #e7dbc4;
+  color: #392b1c;
+}
+
+.popup-close:focus-visible,
+.popup-content:focus-visible {
+  outline: 2px solid #80623c;
+  outline-offset: -4px;
+}
+
+.popup-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 42px 40px 36px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a584 #f4ecdc;
+}
+
+.popup-heading {
+  padding-right: 36px;
 }
 
 .popup-category {
-  font-size: 11px;
+  font-size: 0.65rem;
+  line-height: 1.6;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: #8c7358;
+  letter-spacing: 0.18em;
+  color: #856b49;
 }
 
 .tea-popup h2 {
-  margin: 12px 0 4px;
-  font-family: Georgia, serif;
+  margin: 12px 0 8px;
   font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .popup-origin {
-  font-size: 14px;
-  color: #796d5d;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: #796b56;
 }
 
 .popup-divider {
-  width: 55px;
+  width: 70px;
   height: 1px;
-  margin: 25px 0;
-  background: #b8a88e;
+  margin: 24px 0;
+  background: #a58a61;
 }
 
 .popup-description,
 .popup-section p {
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
 .popup-section {
@@ -74,39 +131,100 @@
 
 .popup-section h3 {
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: 0.7rem;
+  line-height: 1.6;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: #78634b;
+  letter-spacing: 0.12em;
+  color: #79603e;
 }
 
+/* Brewing reference strip */
+
 .brewing-details {
-  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  margin: 12px 0 16px;
+  padding: 16px 0;
+  border-top: 1px solid #d4c5aa;
+  border-bottom: 1px solid #d4c5aa;
+}
+
+.brewing-details dt {
+  margin-bottom: 6px;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #79603e;
+}
+
+.brewing-details dd {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .cultural-note {
-  padding: 18px;
-  background: rgba(185, 161, 123, 0.12);
-  border-left: 2px solid #b69b70;
+  padding: 18px 20px;
+  background: #ebe0ca;
+  border-left: 2px solid #a58a61;
+}
+
+@keyframes popupEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 600px) {
-  .tea-popup {
-    padding: 30px 22px;
-    max-height: 90vh;
+  .tea-popup-overlay {
+    padding: 12px;
   }
-}
-.tea-marker:focus-visible {
-  outline: 2px solid #6f4e37;
-  outline-offset: 4px;
-  border-radius: 50%;
+
+  .tea-popup {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .popup-content {
+    padding: 34px 24px 28px;
+  }
+
+  .popup-heading {
+    padding-right: 40px;
+  }
+
+  .popup-description,
+  .popup-section p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .brewing-details {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cultural-note {
+    padding: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tea-marker-dot,
-  .tea-marker-label {
+  .tea-popup {
     animation: none;
+  }
+
+  .popup-close {
     transition: none;
   }
 }

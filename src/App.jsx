@@ -74,6 +74,23 @@ const handleTeaClick = (tea) => {
             return updated;
           });
         };
+const exploredCount = currentTeas.filter((tea) =>
+  discoveredTeas.has(tea.name)
+).length;
+
+const unexploredTeas = currentTeas.filter(
+  (tea) => !discoveredTeas.has(tea.name)
+);
+
+const handleDiscoverTea = () => {
+  if (!unexploredTeas.length) return;
+
+  const randomIndex = Math.floor(
+    Math.random() * unexploredTeas.length
+  );
+
+  handleTeaClick(unexploredTeas[randomIndex]);
+};
 
   return (
     <main className={`app world-${currentWorld.background}`}>
@@ -91,6 +108,8 @@ const handleTeaClick = (tea) => {
         {worlds.map((world) => (
           <button
             key={world.id}
+            type="button"
+            aria-pressed={activeWorld === world.id}
             className={`world-button ${
               activeWorld === world.id ? "active" : ""
             }`}
@@ -103,41 +122,72 @@ const handleTeaClick = (tea) => {
           </button>
         ))}
       </nav>
-
-     <div className="world-viewport">
-  <section
-    key={activeWorld}
-    className={`world world--${activeWorld}`}
+<div className="discovery-shortcut">
+  <button
+    type="button"
+    className="discover-tea-button"
+    onClick={handleDiscoverTea}
+    disabled={unexploredTeas.length === 0}
   >
-        <div className="world-intro">
+    {unexploredTeas.length > 0
+      ? "Discover a tea"
+      : "Chapter fully explored"}
+  </button>
+
+  <p className="discovery-shortcut-note">
+    {unexploredTeas.length > 0
+      ? "A little serendipity for your journey."
+      : "Every tea in this world has been discovered."}
+  </p>
+</div>
+<div className="world-exploration">
+  <div className="exploration-journal">
+    <p className="exploration-journal-heading">Field notes</p>
+
+    <span className="world-discovery-count">
+      {exploredCount} / {currentTeas.length} explored
+    </span>
+
+    <progress
+      className="exploration-progress"
+      value={exploredCount}
+      max={currentTeas.length}
+      aria-label={`${currentWorld.label} exploration progress`}
+    />
+
+    {exploredCount === currentTeas.length && (
+      <p className="exploration-complete">
+        Chapter fully explored
+      </p>
+    )}
+
+    {discoveredTeas.size > 0 && (
+      <button
+        type="button"
+        className="reset-discovery"
+        onClick={() => setDiscoveredTeas(new Set())}
+      >
+        Reset all exploration
+      </button>
+    )}
+  </div>
+
+  <div className="world-viewport">
+    <section
+      key={activeWorld}
+      className={`world world--${activeWorld}`}
+    >
+      <div className="world-intro">
         <p>{currentWorld.subtitle}</p>
         <h2>{currentWorld.label}</h2>
 
         <span className="world-tea-count">
-          {currentTeas.length} {currentTeas.length === 1 ? "tea" : "teas"} to explore
+          {currentTeas.length}{" "}
+          {currentTeas.length === 1 ? "tea" : "teas"} to explore
         </span>
       </div>
-        <span className="world-discovery-count">
-        {currentTeas.filter((tea) => discoveredTeas.has(tea.name)).length}
-        {" / "}
-        {currentTeas.length} explored
-      </span>
-      {discoveredTeas.size > 0 && (
-  <button
-    type="button"
-    className="reset-discovery"
-    onClick={() => {
-      setDiscoveredTeas(new Set());
-      localStorage.setItem(
-        "tea-explorer-discovered",
-        JSON.stringify([])
-      );
-    }}
-  >
-    Reset exploration
-  </button>
-)}
-        <div className="tea-markers">
+
+      <div className="tea-markers">
         {currentTeas.map((tea, index) => (
           <TeaMarker
             key={tea.name}
@@ -147,11 +197,11 @@ const handleTeaClick = (tea) => {
             discovered={discoveredTeas.has(tea.name)}
             onClick={() => handleTeaClick(tea)}
           />
-        ))}          
-        </div>
-               </section>
+        ))}
       </div>
-
+    </section>
+  </div>
+</div>
       <TeaPopup
         tea={selectedTea}
         onClose={() => setSelectedTea(null)}
