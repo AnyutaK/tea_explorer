@@ -1,28 +1,27 @@
-import { useState } from "react";
+
 import "./TeaMarker.css";
 
-export default function TeaMarker({ tea, x, y,discovered, onClick }) {
-  const [hovered, setHovered] = useState(false);
-
+export default function TeaMarker({ tea, x, y, discovered, onClick }) {
   return (
     <button
+      type="button"
       className={`tea-marker ${discovered ? "tea-marker--discovered" : ""}`}
       style={{
         left: `${x}%`,
         top: `${y}%`,
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onClick={() => onClick(tea)}
       aria-label={`Explore ${tea}`}
     >
-      <span className="tea-marker-dot" />
+      <span className="tea-marker-anchor">
+        <span className="tea-marker-center" />
+      </span>
 
-      {hovered && (
-        <span className="tea-marker-label">
-          {tea}
-        </span>
-      )}
+      <span className="tea-marker-stem" />
+
+      <span className="tea-marker-label">
+        <span className="tea-marker-label-text">{tea}</span>
+      </span>
     </button>
   );
 }

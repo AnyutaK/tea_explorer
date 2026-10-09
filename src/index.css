@@ -109,160 +109,6 @@ button {
   font-weight: 400;
   color: white;
 }
-.tea-markers {
-  position: absolute;
-  inset: 0;
-}
-.tea-marker {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  background: none;
-  color: white;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-.tea-marker:hover {
-  transform: translateY(-5px);
-}
-.marker-dot {
-  width: 18px;
-  height: 18px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.12);
-}
-.marker-label {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-.marker-1 {
-  left: 23%;
-  top: 58%;
-}
-.marker-2 {
-  left: 51%;
-  top: 68%;
-}
-.marker-3 {
-  left: 76%;
-  top: 50%;
-}
-.tea-popup-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(25, 30, 24, 0.38);
-  backdrop-filter: blur(5px);
-}
-.tea-popup {
-  position: relative;
-  width: min(430px, 85%);
-  padding: 45px;
-  background: #f3eee3;
-  color: #30372d;
-  border-radius: 4px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
-  text-align: center;
-}
-.popup-close {
-  position: absolute;
-  top: 15px;
-  right: 18px;
-  border: none;
-  background: none;
-  font-size: 1.8rem;
-  font-weight: 300;
-  color: #30372d;
-  opacity: 0.55;
-  cursor: pointer;
-}
-.popup-category {
-  font-size: 0.65rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  opacity: 0.55;
-}
-.tea-popup h3 {
-  margin-top: 12px;
-  font-size: 2.8rem;
-  font-weight: 400;
-}
-.popup-origin {
-  margin-top: 8px;
-  font-size: 0.9rem;
-  opacity: 0.65;
-}
-.popup-divider {
-  width: 45px;
-  height: 1px;
-  margin: 25px auto;
-  background: currentColor;
-  opacity: 0.25;
-}
-.popup-description {
-  font-size: 1rem;
-  line-height: 1.8;
-  opacity: 0.8;
-}
-.popup-hint {
-  margin-top: 25px;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  opacity: 0.4;
-}
-.popup-details {
-  display: flex;
-  gap: 28px;
-  margin-top: 20px;
-}
-
-.popup-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.popup-detail-label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-
-.popup-detail > span:last-child {
-  font-size: 14px;
-}
-
-.popup-notes {
-  margin-top: 18px;
-}
-
-.popup-note-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 8px;
-}
-
-.popup-note {
-  display: inline-block;
-  padding: 5px 9px;
-
-  border: 1px solid rgba(111, 78, 55, 0.35);
-  border-radius: 999px;
-
-  font-size: 12px;
-}
 .world--true-tea {
   background:
     linear-gradient(rgba(238, 228, 196, 0.15), rgba(238, 228, 196, 0.15)),
@@ -341,4 +187,110 @@ button {
 
 .reset-discovery:hover {
   opacity: 1;
+}
+
+/* RESPONSIVE WORLD VIEWPORT */
+
+.world-viewport {
+  width: min(1200px, 100%);
+  margin-top: 45px;
+  overflow: visible;
+}
+
+.world-viewport .world {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .app {
+    padding: 40px 4vw;
+  }
+
+  .world-navigation {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 20px;
+  }
+
+  .world-button {
+    padding: 10px 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 30px 0;
+  }
+
+  .header {
+    padding: 0 20px;
+  }
+
+  .header h1 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+  }
+
+  .world-navigation {
+    margin: 30px 15px 0;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .world-button {
+    font-size: 0.8rem;
+    padding: 9px 12px;
+  }
+
+  .world-viewport {
+    width: 100%;
+    margin-top: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .world-viewport .world {
+    width: 900px;
+    min-width: 900px;
+    height: 600px;
+    min-height: 600px;
+    border-radius: 0;
+  }
+
+  .world-intro {
+    position: absolute;
+    left: 50%;
+  }
+
+  .tea-marker {
+    touch-action: manipulation;
+  }
+}
+/* Full-width immersive world */
+
+.world-viewport {
+  width: 100%;
+  max-width: none;
+}
+
+.world-viewport .world {
+  border-radius: 0;
+}
+
+@media (min-width: 601px) {
+  .world-viewport {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
 }

@@ -1,4 +1,4 @@
-.tea-marker {
+/* .tea-marker {
   position: absolute;
   transform: translate(-50%, -50%);
   width: 40px;
@@ -74,4 +74,139 @@
 .tea-marker--discovered:hover .tea-marker-dot {
   opacity: 1;
   transform: scale(1);
+}*/
+
+/* VINTAGE TEA ATLAS MARKERS */
+
+.tea-marker {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+  color: #61482f;
+}
+
+/* Circular map anchor */
+
+.tea-marker-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid #80623c;
+  background: #f4e8c8;
+  box-shadow:
+    0 0 0 4px rgba(244, 232, 200, 0.25),
+    0 2px 5px rgba(60, 40, 20, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tea-marker-center {
+  position: absolute;
+  inset: 5px;
+  background: #80623c;
+  border-radius: 50%;
+}
+
+/* Fine annotation line */
+
+.tea-marker-stem {
+  position: absolute;
+  left: 50%;
+  bottom: 31px;
+  width: 1px;
+  height: 18px;
+  background: #80623c;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Parchment annotation label */
+
+.tea-marker-label {
+  position: absolute;
+  bottom: 49px;
+  left: 50%;
+  transform: translate(-50%, 5px);
+  white-space: nowrap;
+  padding: 7px 12px;
+  background: #f4e8c8;
+  border: 1px solid #a88b62;
+  box-shadow: 2px 4px 10px rgba(60, 40, 20, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.tea-marker-label-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: #55402a;
+}
+
+/* Interaction */
+
+.tea-marker:hover,
+.tea-marker:focus-visible {
+  z-index: 30;
+}
+
+.tea-marker:hover .tea-marker-anchor,
+.tea-marker:focus-visible .tea-marker-anchor {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow:
+    0 0 0 6px rgba(244, 232, 200, 0.3),
+    0 3px 8px rgba(60, 40, 20, 0.25);
+}
+
+.tea-marker:hover .tea-marker-stem,
+.tea-marker:focus-visible .tea-marker-stem {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.tea-marker:hover .tea-marker-label,
+.tea-marker:focus-visible .tea-marker-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Previously explored tea */
+
+.tea-marker--discovered .tea-marker-anchor {
+  background: #b3a17f;
+  border-color: #6b654c;
+}
+
+.tea-marker--discovered .tea-marker-center {
+  background: #f4e8c8;
+}
+
+.tea-marker:focus-visible {
+  outline: 2px solid #6f4e37;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tea-marker *,
+  .tea-marker {
+    transition: none;
+  }
 }

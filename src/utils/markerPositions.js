@@ -1,44 +1,86 @@
+
 function hashString(str) {
-  let hash = 0;
+  let hash = 2166136261;
+
   for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
   }
-  return Math.abs(hash);
+
+  return hash >>> 0;
 }
-function seededRandom(seed) {
-  const x = Math.sin(seed) * 10000;
-  return x - Math.floor(x);
+
+function mulberry32(seed) {
+  return function () {
+    let t = (seed += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
+
 function distance(a, b) {
-  return Math.sqrt(
-    Math.pow(a.x - b.x, 2) +
-    Math.pow(a.y - b.y, 2)
-  );
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+
+  return Math.sqrt(dx * dx + dy * dy);
 }
+
 export function generateMarkerPositions(teas, worldId) {
+  if (!teas.length) return [];
+
+  const bounds = {
+    minX: 9,
+    maxX: 91,
+    minY: 31,
+    maxY: 89,
+  };
+
+  const placed = new Map();
   const positions = [];
-  const minDistance = 12;
-  const maxAttempts = 100;
-  teas.forEach((tea) => {
-    const baseSeed = hashString(`${worldId}-${tea.name}`);
-    let position;
-    let attempts = 0;
-    do {
-      const seed = baseSeed + attempts * 100;
-      position = {
-        x: 12 + seededRandom(seed) * 76,
-        y: 25 + seededRandom(seed + 1) * 55,
+
+  // Sort to prevent input order from affecting positions.
+  const sortedTeas = [...teas].sort((a, b) =>
+    (a.id || a.name).localeCompare(b.id || b.name)
+  );
+
+  // Slightly reduce spacing in larger collections.
+  const minDistance =
+    teas.length > 18 ? 10 :
+    teas.length > 12 ? 12 :
+    15;
+
+  sortedTeas.forEach((tea) => {
+    const id = tea.id || tea.name;
+    const random = mulberry32(hashString(`${worldId}-${id}`));
+
+    let bestPosition = null;
+    let bestDistance = -1;
+
+    for (let attempt = 0; attempt < 250; attempt++) {
+      const candidate = {
+        x: bounds.minX + random() * (bounds.maxX - bounds.minX),
+        y: bounds.minY + random() * (bounds.maxY - bounds.minY),
       };
-      attempts++;
-    } while (
-      positions.some(
-        (existingPosition) =>
-          distance(position, existingPosition) < minDistance
-      ) &&
-      attempts < maxAttempts
-    );
-    positions.push(position);
+
+      const nearestDistance = positions.length
+        ? Math.min(...positions.map((pos) => distance(candidate, pos)))
+        : Infinity;
+
+      if (nearestDistance >= minDistance) {
+        bestPosition = candidate;
+        break;
+      }
+
+      if (nearestDistance > bestDistance) {
+        bestDistance = nearestDistance;
+        bestPosition = candidate;
+      }
+    }
+
+    placed.set(id, bestPosition);
+    positions.push(bestPosition);
   });
-  return positions;
+
+  return teas.map((tea) => placed.get(tea.id || tea.name));
 }

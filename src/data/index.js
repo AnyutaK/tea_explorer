@@ -3,11 +3,12 @@ import floralHerbal from "./floralHerbal";
 import modernTea from "./modernTea";
 import culturalTea from "./culturalTea";
 
-const teas = [
-  ...trueTea,
-  ...floralHerbal,
-  ...modernTea,
-  ...culturalTea,
-];
+export const teasByWorld = {
+  "true-tea": trueTea,
+  "floral-herbal": floralHerbal,
+  "modern-tea": modernTea,
+  "cultural-tea": culturalTea,
+};
 
-export default teas;                                 
+const teas = [...trueTea, ...floralHerbal, ...modernTea, ...culturalTea];
+export default teas;

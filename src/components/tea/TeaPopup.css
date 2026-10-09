@@ -1,0 +1,112 @@
+
+.tea-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(25, 30, 24, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.tea-popup {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(85vh, 800px);
+  overflow-y: auto;
+  padding: 42px;
+  background: #f3eee3;
+  color: #30372d;
+  border: 1px solid #b8a88e;
+  border-radius: 5px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}
+
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.popup-category {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #8c7358;
+}
+
+.tea-popup h2 {
+  margin: 12px 0 4px;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+}
+
+.popup-origin {
+  font-size: 14px;
+  color: #796d5d;
+}
+
+.popup-divider {
+  width: 55px;
+  height: 1px;
+  margin: 25px 0;
+  background: #b8a88e;
+}
+
+.popup-description,
+.popup-section p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.popup-section {
+  margin-top: 26px;
+}
+
+.popup-section h3 {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #78634b;
+}
+
+.brewing-details {
+  margin-bottom: 12px;
+}
+
+.cultural-note {
+  padding: 18px;
+  background: rgba(185, 161, 123, 0.12);
+  border-left: 2px solid #b69b70;
+}
+
+@media (max-width: 600px) {
+  .tea-popup {
+    padding: 30px 22px;
+    max-height: 90vh;
+  }
+}
+.tea-marker:focus-visible {
+  outline: 2px solid #6f4e37;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tea-marker-dot,
+  .tea-marker-label {
+    animation: none;
+    transition: none;
+  }
+}

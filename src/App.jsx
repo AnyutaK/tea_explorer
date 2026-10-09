@@ -5,6 +5,7 @@ import culturalTea from "./data/culturalTea";
 import { useEffect, useState } from "react";
 import TeaMarker from "./components/tea/TeaMarker";
 import { generateMarkerPositions } from "./utils/markerPositions";
+import TeaPopup from "./components/tea/TeaPopup";
 
 const worlds = [
   {
@@ -103,10 +104,11 @@ const handleTeaClick = (tea) => {
         ))}
       </nav>
 
-     <section
-  key={activeWorld}
-  className={`world world--${activeWorld}`}
->
+     <div className="world-viewport">
+  <section
+    key={activeWorld}
+    className={`world world--${activeWorld}`}
+  >
         <div className="world-intro">
         <p>{currentWorld.subtitle}</p>
         <h2>{currentWorld.label}</h2>
@@ -147,66 +149,13 @@ const handleTeaClick = (tea) => {
           />
         ))}          
         </div>
-        {selectedTea && (
-          <div
-            className="tea-popup-overlay"
-            onClick={() => setSelectedTea(null)}
-          >
-            <div
-              className="tea-popup"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                className="popup-close"
-                onClick={() => setSelectedTea(null)}
-              >
-                ×
-              </button>
+               </section>
+      </div>
 
-              <p className="popup-category">
-                {currentWorld.label.toUpperCase()}
-              </p>
-
-              <h3>{selectedTea.name}</h3>
-
-              <p className="popup-origin">{selectedTea.origin}</p>
-
-              <div className="popup-divider"></div>
-
-              <p className="popup-description">
-                {selectedTea.description}
-              </p>
-
-              <div className="popup-details">
-                <div className="popup-detail">
-                  <span className="popup-detail-label">Type</span>
-                  <span>{selectedTea.category}</span>
-                </div>
-
-                <div className="popup-detail">
-                  <span className="popup-detail-label">Caffeine</span>
-                  <span>{selectedTea.caffeine}</span>
-                </div>
-              </div>
-
-              <div className="popup-notes">
-                <span className="popup-detail-label">Tasting Notes</span>
-
-                <div className="popup-note-list">
-                  {selectedTea.notes?.map((note) => (
-                    <span className="popup-note" key={note}>
-                      {note}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <p className="popup-hint">
-                Click outside to return to the world
-              </p>
-            </div>
-          </div>
-        )}
-      </section>
+      <TeaPopup
+        tea={selectedTea}
+        onClose={() => setSelectedTea(null)}
+      />
     </main>
   );
 }
