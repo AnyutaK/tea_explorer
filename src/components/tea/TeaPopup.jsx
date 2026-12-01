@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import "./TeaPopup.css";
+import teaImages from "../../data/teaImages.js";
 
 export default function TeaPopup({ tea, onClose }) {
   const dialogRef = useRef(null);
@@ -28,14 +29,22 @@ export default function TeaPopup({ tea, onClose }) {
 
       if (event.key !== "Tab") return;
 
-      const elements = dialogRef.current?.querySelectorAll(
-        'button, a[href], input, select, textarea, [tabindex="0"]'
+      const elements = Array.from(
+        dialogRef.current?.querySelectorAll(
+          'button, a[href], input, select, textarea, [tabindex="0"]'
+        ) || []
+      ).filter(
+        (element) =>
+          !element.closest("[hidden]") &&
+          !element.disabled &&
+          element.getClientRects().length > 0
       );
 
-      if (!elements?.length) return;
+      if (!elements.length) return;
 
       const first = elements[0];
       const last = elements[elements.length - 1];
+
       const focusOutside = !dialogRef.current.contains(
         document.activeElement
       );
@@ -57,13 +66,18 @@ export default function TeaPopup({ tea, onClose }) {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
 
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+      if (
+        previousFocus instanceof HTMLElement &&
+        previousFocus.isConnected
+      ) {
         previousFocus.focus();
       }
     };
   }, [tea]);
 
   if (!tea) return null;
+
+  const image = teaImages[tea.id];
 
   return createPortal(
     <div
@@ -101,13 +115,59 @@ export default function TeaPopup({ tea, onClose }) {
             )}
           </header>
 
-          <div className="popup-divider" aria-hidden="true" />
+          {image && (
+            <figure
+              key={image.url}
+              className="popup-tea-image"
+            >
+              <img
+                src={image.url}
+                alt={image.alt || tea.name}
+                loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.closest("figure").hidden = true;
+                }}
+                onLoad={(event) => {
+                  event.currentTarget.closest("figure").hidden = false;
+                }}
+              />
 
-          <p className="popup-description">{tea.description}</p>
+              <figcaption>
+                <a
+                  href={image.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {image.credit}
+                </a>
+
+                {" · "}
+
+                <a
+                  href={image.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {image.license}
+                </a>
+              </figcaption>
+            </figure>
+          )}
+
+          <div
+            className="popup-divider"
+            aria-hidden="true"
+          />
+
+          <p className="popup-description">
+            {tea.description}
+          </p>
 
           <section className="popup-section">
             <h3>Tasting Notes</h3>
-            <p>{tea.notes?.join(" · ") || "Not available"}</p>
+            <p>
+              {tea.notes?.join(" · ") || "Not available"}
+            </p>
           </section>
 
           <section className="popup-section">
@@ -122,17 +182,23 @@ export default function TeaPopup({ tea, onClose }) {
               <dl className="brewing-details">
                 <div>
                   <dt>Temperature</dt>
-                  <dd>{tea.brewing.temperature || "Varies"}</dd>
+                  <dd>
+                    {tea.brewing.temperature || "Varies"}
+                  </dd>
                 </div>
 
                 <div>
                   <dt>Time</dt>
-                  <dd>{tea.brewing.steepTime || "Varies"}</dd>
+                  <dd>
+                    {tea.brewing.steepTime || "Varies"}
+                  </dd>
                 </div>
 
                 <div>
                   <dt>Quantity</dt>
-                  <dd>{tea.brewing.quantity || "To taste"}</dd>
+                  <dd>
+                    {tea.brewing.quantity || "To taste"}
+                  </dd>
                 </div>
               </dl>
 

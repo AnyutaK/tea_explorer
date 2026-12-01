@@ -1,81 +1,3 @@
-/* .tea-marker {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  z-index: 10;
-  padding: 0;
-}
-.tea-marker-dot {
-  display: block;
-  width: 16px;
-  height: 16px;
-  margin: auto;
-  border-radius: 50%;
-  background: #f4e8c8;
-  border: 2px solid #6f4e37;
-  box-shadow:
-    0 0 0 5px rgba(244, 232, 200, 0.28),
-    0 2px 6px rgba(60, 40, 20, 0.25);
-  animation: markerFloat 2.5s ease-in-out infinite;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.tea-marker:hover .tea-marker-dot {
-  transform: scale(1.2);
-  box-shadow:
-    0 0 0 7px rgba(244, 232, 200, 0.35),
-    0 3px 10px rgba(60, 40, 20, 0.3);
-}
-.tea-marker-label {
-  position: absolute;
-  bottom: 34px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  padding: 6px 10px;
-  background: #f4e8c8;
-  border: 1px solid #6f4e37;
-  color: #4a3424;
-  font-family: Georgia, serif;
-  font-size: 13px;
-  box-shadow: 2px 3px 8px rgba(50, 30, 10, 0.2);
-  pointer-events: none;
-  animation: labelAppear 0.15s ease-out;
-}
-@keyframes markerFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-3px);
-  }
-}
-@keyframes labelAppear {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
-.tea-marker--discovered .tea-marker-dot {
-  opacity: 0.55;
-  transform: scale(0.8);
-}
-
-.tea-marker--discovered:hover .tea-marker-dot {
-  opacity: 1;
-  transform: scale(1);
-}*/
-
 /* VINTAGE TEA ATLAS MARKERS */
 
 .tea-marker {
@@ -97,15 +19,15 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1.5px solid #80623c;
-  background: #f4e8c8;
+  border: 2px solid #80623c;
+  background: #f7ebd0;
   box-shadow:
-    0 0 0 4px rgba(244, 232, 200, 0.25),
-    0 2px 5px rgba(60, 40, 20, 0.2);
+    0 0 0 4px rgba(247, 235, 208, 0.35),
+    0 2px 8px rgba(30, 20, 10, 0.45);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -210,32 +132,15 @@
     transition: none;
   }
 }
-/* Improved marker visibility over illustrated worlds */
-
-.tea-marker-anchor {
-  width: 19px;
-  height: 19px;
-  background: #f7ebd0;
-  border: 2px solid #80623c;
-
-  box-shadow:
-    0 0 0 4px rgba(247, 235, 208, 0.35),
-    0 2px 8px rgba(30, 20, 10, 0.45);
-}
-
-.tea-marker-center {
-  inset: 5px;
-}
 /* Additional contrast for detailed backgrounds */
 
-.world--modern-tea .tea-marker-anchor,
-.world--cultural-tea .tea-marker-anchor {
+.world--modern-tea .tea-marker-anchor {
   box-shadow:
     0 0 0 4px rgba(247, 235, 208, 0.45),
     0 0 12px rgba(247, 235, 208, 0.35),
     0 3px 8px rgba(0, 0, 0, 0.45);
 }
-/* Cultural Tea — Persian turquoise markers */
+/* Cultural Tea â€” Persian turquoise markers */
 
 .world--cultural-tea .tea-marker-anchor {
   background: #327e80;
@@ -266,7 +171,7 @@
   color: #f4e8c8;
 }
 
-/* Cultural Tea — discovered markers */
+/* Cultural Tea â€” discovered markers */
 
 .world--cultural-tea
 .tea-marker--discovered .tea-marker-anchor {
@@ -282,4 +187,53 @@
 .world--cultural-tea
 .tea-marker--discovered .tea-marker-center {
   background: #e8c78b;
+}
+
+/* Floral & Herbal â€” pink markers */
+
+.world--floral-herbal .tea-marker-stem {
+  background: #f5dfc4;
+}
+
+/* Hover label */
+
+.world--floral-herbal .tea-marker-label {
+  background: #f5e4e8;
+  border-color: #feacc4;
+}
+
+.world--floral-herbal .tea-marker-label-text {
+  color: #633c50;
+}
+/* Floral & Herbal â€” discovered hibiscus markers */
+
+.world--floral-herbal
+.tea-marker--discovered .tea-marker-anchor {
+  background: #c2185b;
+  border-color: #e8c78b;
+  opacity: 1;
+
+  box-shadow:
+    0 0 0 4px rgba(232, 199, 139, 0.30),
+    0 3px 8px rgba(45, 25, 35, 0.40);
+}
+
+.world--floral-herbal
+.tea-marker--discovered .tea-marker-center {
+  background: #e8c78b;
+}
+.world--floral-herbal
+.tea-marker:not(.tea-marker--discovered) .tea-marker-anchor {
+  background: #ffbdd7;
+  border: 2px solid #ad245d;
+
+  box-shadow:
+    0 0 0 4px rgba(245, 138, 181, 0.35),
+    0 0 10px rgba(245, 138, 181, 0.25),
+    0 3px 8px rgba(45, 25, 35, 0.40);
+}
+
+.world--floral-herbal
+.tea-marker:not(.tea-marker--discovered) .tea-marker-center {
+  background: #fff0f6;
 }
