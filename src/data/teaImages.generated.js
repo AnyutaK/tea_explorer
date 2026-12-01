@@ -486,6 +486,15 @@ const teaImages = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "article": "https://en.wikipedia.org/wiki/Tea_(meal)"
+  },
+  "kashmiri-kahwa": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kashmir%27s_Kahwah_Tea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "alt": "Illustration associated with Kahwah",
+    "credit": "Antara Sarkar",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashmir%27s_Kahwah_Tea.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "article": "https://en.wikipedia.org/wiki/Kahwah"
   }
 };
 

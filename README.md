@@ -17,9 +17,9 @@ Rather than presenting tea through a conventional catalogue, Tea Explorer allows
 | 🏯 True Tea | Traditional teas derived from *Camellia sinensis*, set against the winding Great Wall of China. | 22 |
 | 🌸 Floral & Herbal | Botanical, floral and herbal infusions explored through a picturesque English cottage garden. | 16 |
 | 🧋 Modern Tea | Contemporary tea drinks and café culture set within a nostalgic, city-pop-inspired night market. | 8 |
-| 🫖 Cultural Tea | Traditional tea preparations and cultural practices presented against intricate Persian carpets. | 13 |
+| 🫖 Cultural Tea | Traditional tea preparations and cultural practices presented against intricate Persian carpets. | 14 |
 
-**59 entries. Four worlds. One journey.**
+**60 entries. Four worlds. One journey.**
 
 ## Features
 

@@ -220,6 +220,26 @@ const culturalTea = [
     },
     culturalNote: "Afternoon tea became fashionable in nineteenth-century Britain and developed into a social occasion with tea and light food.",
   },
+
+{
+  id: "kashmiri-kahwa",
+  name: "Kashmiri Kahwa",
+  origin: "Kashmir",
+  category: "Traditional Spiced Green Tea",
+  description:
+    "A fragrant golden green tea infused with saffron, cardamom and cinnamon, traditionally served with slivered almonds. Its delicate sweetness and warming spices make it a distinctive part of Kashmiri tea culture.",
+  notes: ["Saffron", "Aromatic", "Nutty", "Spiced"],
+  caffeine: "Varies",
+  brewing: {
+    temperature: "80–85°C",
+    steepTime: "2–3 minutes",
+    quantity: "1 tsp green tea per 200ml",
+    instructions:
+      "Simmer cinnamon and crushed cardamom in water for a few minutes. Remove from heat, allow the water to cool slightly, and add green tea and saffron. Steep, strain and serve with slivered almonds. Sweeten to taste.",
+  },
+  culturalNote:
+    "Kahwa is deeply associated with Kashmiri hospitality and is traditionally served to welcome guests, celebrate weddings and provide warmth during cold winters. It is often prepared in a traditional samovar, a metal vessel used for heating and serving tea.",
+},
 ];
 
 export default culturalTea;

@@ -74,6 +74,7 @@ const articles = {
   "russian-caravan-tea": "Russian Caravan",
   "english-breakfast-tea": "English breakfast tea",
   "afternoon-tea": "Afternoon tea",
+  "kashmiri-kahwa": "Kahwah",
 };
 
 const headers = {
