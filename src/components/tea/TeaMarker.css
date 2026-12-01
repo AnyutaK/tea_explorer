@@ -210,3 +210,76 @@
     transition: none;
   }
 }
+/* Improved marker visibility over illustrated worlds */
+
+.tea-marker-anchor {
+  width: 19px;
+  height: 19px;
+  background: #f7ebd0;
+  border: 2px solid #80623c;
+
+  box-shadow:
+    0 0 0 4px rgba(247, 235, 208, 0.35),
+    0 2px 8px rgba(30, 20, 10, 0.45);
+}
+
+.tea-marker-center {
+  inset: 5px;
+}
+/* Additional contrast for detailed backgrounds */
+
+.world--modern-tea .tea-marker-anchor,
+.world--cultural-tea .tea-marker-anchor {
+  box-shadow:
+    0 0 0 4px rgba(247, 235, 208, 0.45),
+    0 0 12px rgba(247, 235, 208, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+/* Cultural Tea — Persian turquoise markers */
+
+.world--cultural-tea .tea-marker-anchor {
+  background: #327e80;
+  border: 2px solid #e8c78b;
+
+  box-shadow:
+    0 0 0 4px rgba(232, 199, 139, 0.35),
+    0 0 10px rgba(232, 199, 139, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.world--cultural-tea .tea-marker-center {
+  background: #f4e8c8;
+}
+
+.world--cultural-tea .tea-marker-stem {
+  background: #e8c78b;
+}
+
+/* Hover label */
+
+.world--cultural-tea .tea-marker-label {
+  background: #245b5e;
+  border-color: #e8c78b;
+}
+
+.world--cultural-tea .tea-marker-label-text {
+  color: #f4e8c8;
+}
+
+/* Cultural Tea — discovered markers */
+
+.world--cultural-tea
+.tea-marker--discovered .tea-marker-anchor {
+  background: #591d3c;
+  border-color: #e8c78b;
+  opacity: 1;
+
+  box-shadow:
+    0 0 0 4px rgba(232, 199, 139, 0.25),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.world--cultural-tea
+.tea-marker--discovered .tea-marker-center {
+  background: #e8c78b;
+}

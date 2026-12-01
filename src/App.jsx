@@ -6,6 +6,10 @@ import { useEffect, useState } from "react";
 import TeaMarker from "./components/tea/TeaMarker";
 import { generateMarkerPositions } from "./utils/markerPositions";
 import TeaPopup from "./components/tea/TeaPopup";
+import trueTeaBackground from "./assets/worlds/Serpentine Great Wall Panorama.png";
+import floralBackground from "./assets/worlds/Pink-Bloom English Cottage Garden.png";
+import modernBackground from "./assets/worlds/City-Pop Boba Tea Night Market.png";
+import culturalBackground from "./assets/worlds/Panoramic Persian carpet mosaic.png";
 
 const worlds = [
   {
@@ -13,6 +17,15 @@ const worlds = [
     label: "True Tea",
     subtitle: "The world of Camellia sinensis",
     background: "true-tea",
+    image: trueTeaBackground,
+    overlay: `linear-gradient(
+      to bottom,
+      rgba(238, 232, 218, 0.90) 0%,
+      rgba(238, 232, 218, 0.65) 20%,
+      rgba(238, 232, 218, 0.30) 35%,
+      rgba(238, 232, 218, 0.10) 55%,
+      rgba(238, 232, 218, 0.10) 100%
+    )`,
     teas: trueTea,
   },
   {
@@ -20,6 +33,15 @@ const worlds = [
     label: "Floral & Herbal",
     subtitle: "Gardens, flowers & infusions",
     background: "floral-herbal",
+    image: floralBackground,
+    overlay: `linear-gradient(
+      to bottom,
+      rgba(249, 239, 229, 0.90) 0%,
+      rgba(249, 239, 229, 0.65) 20%,
+      rgba(249, 239, 229, 0.30) 35%,
+      rgba(249, 239, 229, 0.12) 60%,
+      rgba(249, 239, 229, 0.12) 100%
+    )`,
     teas: floralHerbal,
   },
   {
@@ -27,6 +49,15 @@ const worlds = [
     label: "Modern Tea",
     subtitle: "Tea in the modern world",
     background: "modern-tea",
+    image: modernBackground,
+    overlay: `linear-gradient(
+      to bottom,
+      rgba(24, 25, 43, 0.80) 0%,
+      rgba(24, 25, 43, 0.55) 20%,
+      rgba(24, 25, 43, 0.25) 35%,
+      rgba(24, 25, 43, 0.08) 60%,
+      rgba(24, 25, 43, 0.08) 100%
+    )`,
     teas: modernTea,
   },
   {
@@ -34,9 +65,18 @@ const worlds = [
     label: "Cultural Tea",
     subtitle: "Traditions, rituals & stories",
     background: "cultural-tea",
+    image: culturalBackground,
+    overlay: `linear-gradient(
+  to bottom,
+  rgba(53, 28, 22, 0.65) 0%,
+  rgba(53, 28, 22, 0.40) 20%,
+  rgba(53, 28, 22, 0.15) 40%,
+  rgba(53, 28, 22, 0.05) 100%
+)`,
     teas: culturalTea,
   },
 ];
+
 const teaByWorld = {
   "true-tea": trueTea,
   "floral-herbal": floralHerbal,
@@ -172,11 +212,19 @@ const handleDiscoverTea = () => {
     )}
   </div>
 
-  <div className="world-viewport">
-    <section
-      key={activeWorld}
-      className={`world world--${activeWorld}`}
-    >
+  
+<div className="world-viewport">
+ 
+<section
+  key={activeWorld}
+  className={`world world--${activeWorld}`}
+  style={{
+    backgroundImage: `
+      ${currentWorld.overlay},
+      url("${currentWorld.image}")
+    `,
+  }}
+>
       <div className="world-intro">
         <p>{currentWorld.subtitle}</p>
         <h2>{currentWorld.label}</h2>

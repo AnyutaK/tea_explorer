@@ -508,3 +508,122 @@ button {
     transition: none;
   }
 }
+/* Illustrated world backgrounds */
+
+.world {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.world--true-tea .world-intro {
+  color: #f8f0df;
+  text-shadow: 0 2px 10px rgba(30, 25, 15, 0.6);
+}
+
+/* True Tea — title readability */
+
+.world--true-tea .world-intro,
+.world--true-tea .world-intro h2,
+.world--true-tea .world-intro p,
+.world--true-tea .world-tea-count {
+  font-weight: 600;
+  color: #30372d;
+  opacity: 1;
+  text-shadow: 0 1px 5px rgba(238, 232, 218, 0.8);
+}
+
+/* ===================================
+   WORLD-SPECIFIC ART DIRECTION
+   =================================== */
+
+.world {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* TRUE TEA */
+
+.world--true-tea .world-intro {
+  color: #30372d;
+}
+
+/* FLORAL & HERBAL */
+
+.world--floral-herbal .world-intro {
+  color: #354638;
+}
+
+/* MODERN TEA */
+
+.world--modern-tea .world-intro {
+  color: #fff0df;
+  text-shadow: 0 2px 12px rgba(15, 15, 30, 0.6);
+}
+
+/* CULTURAL TEA */
+
+.world--cultural-tea .world-intro {
+  color: #f5e4c5;
+  text-shadow: 0 2px 10px rgba(35, 15, 10, 0.6);
+}
+
+/* Consistent title readability */
+
+.world .world-intro h2,
+.world .world-intro p,
+.world .world-tea-count {
+  color: inherit;
+  opacity: 1;
+}
+
+.world .world-intro p,
+.world .world-tea-count {
+  font-weight: 600;
+}
+/* Cultural Tea — soft atmospheric haze */
+
+.world--cultural-tea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(238, 218, 185, 0.08);
+  backdrop-filter: blur(1.2px);
+  -webkit-backdrop-filter: blur(1.2px);
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.world--cultural-tea .tea-markers {
+  z-index: 2;
+}
+
+.world--cultural-tea .world-intro {
+  z-index: 5;
+}
+/* Modern Tea — atmospheric haze */
+
+.world--modern-tea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(24, 25, 43, 0.08);
+
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+.world--modern-tea .tea-markers {
+  z-index: 2;
+}
+
+.world--modern-tea .world-intro {
+  z-index: 5;
+}
