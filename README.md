@@ -8,6 +8,8 @@ Inspired by vintage textbooks, botanical illustrations and travel journals, the 
 
 Rather than presenting tea through a conventional catalogue, Tea Explorer allows users to discover individual teas through interactive, antique-coin-inspired markers scattered across illustrated landscapes.
 
+**[Explore Tea Explorer 🍵](https://tea-explorer-rho.vercel.app)**
+
 ## The Four Worlds
 
 | World | Description | Entries |
